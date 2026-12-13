@@ -1835,11 +1835,11 @@ bot.use((ctx, next) => {
   return next();
 });
 
-bot.command('top', async ctx => {
+bot.command('mostsongs', async ctx => {
   const top = await users.find().sort({ song_count: -1 }).limit(10).toArray();
   if (!top.length) return ctx.reply('No songs yet.');
   ctx.reply(top.map((u, i) =>
-    `${i + 1}. ${u.username ? '@' + u.username : u.first_name} — ${u.song_count}`).join('\n'));
+    `${i + 1}. ${u.first_name || u.username || 'Unknown'} — ${u.song_count}`).join('\n'));
 });
 
 // opens manage.html as a Mini App; that is what signs the owner in (initData -> /auth/tg)
